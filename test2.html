@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toko Online Sederhana</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #f3f4f6; color: #333; }
+    header { background: #16a34a; color: white; padding: 20px; text-align: center; }
+    nav { background: #15803d; text-align: center; padding: 10px; }
+    nav a { color: white; text-decoration: none; margin: 0 15px; font-weight: bold; }
+    section { max-width: 1000px; margin: auto; padding: 30px 20px; }
+    h2 { margin-bottom: 15px; }
+
+    .produk-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+      padding: 15px;
+      text-align: center;
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 8px;
+      height: 150px;
+      object-fit: cover;
+    }
+
+    .harga { color: #16a34a; font-weight: bold; margin: 10px 0; }
+
+    button {
+      background: #16a34a;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover { background: #15803d; }
+
+    footer {
+      text-align: center;
+      background: #111827;
+      color: white;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Toko Online Saya</h1>
+    <p>Belanja mudah, cepat, dan terpercaya</p>
+  </header>
+
+  <nav>
+    <a href="#produk">Produk</a>
+    <a href="#tentang">Tentang Toko</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
+
+  <section id="produk">
+    <h2>Daftar Produk</h2>
+    <div class="produk-container">
+
+      <!-- TAS RANSEL (FOTO DIGANTI) -->
+      <div class="card">
+        <img src="data:image/jpeg;base64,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" alt="Tas Ransel Casual">
+        <h3>Tas Ransel Casual</h3>
+        <p class="harga">Rp180.000</p>
+        <button onclick="alert('Produk ditambahkan ke keranjang!')">Beli</button>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1591561954557-26941169b49e?q=80&w=400" alt="Tas Wanita Fashion">
+        <h3>Tas Selempang Trendy</h3>
+        <p class="harga">Rp120.000</p>
+        <button onclick="alert('Produk ditambahkan ke keranjang!')">Beli</button>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1594633313593-bab3825d0caf?q=80&w=400" alt="Tas Wanita Elegan">
+        <h3>Tas Travel Besar</h3>
+        <p class="harga">Rp275.000</p>
+        <button onclick="alert('Produk ditambahkan ke keranjang!')">Beli</button>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="tentang">
+    <h2>Tentang Toko Kami</h2>
+    <p>Kami menjual produk berkualitas dengan harga terjangkau. Kepuasan pelanggan adalah prioritas utama kami.</p>
+  </section>
+
+  <section id="kontak">
+    <h2>Kontak</h2>
+    <p><strong>Alamat Toko:</strong> Jalan Bantul, Banguntapan, Yogyakarta</p>
+    <p>WhatsApp: <a href="https://wa.me/6285126621400" target="_blank">6285126621400</a></p>
+    <p>Email: toko@email.com</p>
+  </section>
+
+  <footer>
+    <p>© 2026 Toko Online Saya | Semua Hak Dilindungi</p>
+  </footer>
+
+</body>
+</html>
